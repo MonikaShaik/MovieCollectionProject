@@ -9,6 +9,15 @@ public class GenreList
     genres = new ArrayList<>();
     genres.add(genre);
   }
+  public GenreList()
+  {
+    genres = new ArrayList<>();
+  }
+
+  public boolean contains(Genre genre)
+  {
+    return genres.contains(genre);
+  }
 
   public void addGenre(Genre genre)
   {

@@ -33,6 +33,12 @@ public class Movie
   public void addGenre(Genre genre) {
     genres.addGenre(genre);
   }
+     public GenreList getGenres() {
+         return genres;
+     }
+     public Director getDirector() {
+         return director;
+     }
 
   public Status getStatus() {
     return status;
