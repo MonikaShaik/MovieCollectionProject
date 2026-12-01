@@ -4,7 +4,8 @@ import utils.MyFileHandler;
 
 import java.util.ArrayList;
 
-public class modelManager {
+public class FilmboxModelManager
+{
 
 
     // ATTRIBUTES
@@ -16,10 +17,10 @@ public class modelManager {
 
     // CONSTRUCTOR
 
-    public modelManager(model.Collector collector) {
+    public FilmboxModelManager(model.Collector collector) {
         this.collector = collector;
-        movies = new ArrayList<>();
-        genres = new ArrayList<>();
+        movies = new ArrayList<Movie>();
+        genres = new ArrayList<Genre>();
         fileHandler = new MyFileHandler();
     }
 
@@ -143,6 +144,5 @@ public class modelManager {
     {
         fileHandler.saveMovies(movies);
     }
-
 
 }
