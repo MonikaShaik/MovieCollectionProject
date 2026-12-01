@@ -10,7 +10,7 @@ public class Year
 {
   private int year;
   /**
-   * One-argument constructor.
+   * 1-argument constructor setting the year.
    * @param year the release year
    */
   public Year(int year)
