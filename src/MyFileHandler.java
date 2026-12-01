@@ -1,6 +1,7 @@
 import java.io.*;
 import java.util.ArrayList;
 
+
 public class MyFileHandler {
 
   private static final String FILE_NAME = "movies.dat";
@@ -34,8 +35,7 @@ public class MyFileHandler {
 
     } catch (IOException | ClassNotFoundException e) {
       e.printStackTrace();
-
+      return new ArrayList<Movie>();
     }
   }
 }
-//
