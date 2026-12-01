@@ -1,3 +1,6 @@
+package model;
+
+import utils.MyFileHandler;
 
 import java.util.ArrayList;
 

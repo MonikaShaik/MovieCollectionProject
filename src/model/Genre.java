@@ -1,3 +1,5 @@
+package model;
+
 public class Genre
 {
   private String genreName;
