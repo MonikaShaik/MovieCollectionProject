@@ -1,3 +1,5 @@
+package model;
+
 public class Year
 {
   private int year;
