@@ -15,6 +15,7 @@ public class Director
   public Director()
   {
     director = "unknown";
+
   }
 
   /**
@@ -67,5 +68,6 @@ public class Director
 
     Director other = (Director) obj;
     return director.equals(other.director);
+
   }
 }
