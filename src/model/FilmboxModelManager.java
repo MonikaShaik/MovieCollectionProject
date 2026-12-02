@@ -138,6 +138,27 @@ public class FilmboxModelManager
     }
 
     /**
+     * Finds all movies released in the given year.
+     * @param year the release year to filter by
+     * @return a new list of the movies with the given release year,
+     * or an empty list if there are none
+     */
+    public ArrayList<Movie> filterByYear(int year)
+    {
+        ArrayList<Movie> result = new ArrayList<Movie>();
+
+        for (int i = 0; i < movies.size(); i++)
+        {
+            if (movies.get(i).getReleaseYear() == year)
+            {
+                result.add(movies.get(i));
+            }
+        }
+
+        return result;
+    }
+
+    /**
      * Searches the collection for movies whose title contains the given text.
      * The search is not case-sensitive and also matches parts of a title with
      * minimum 2 chars.

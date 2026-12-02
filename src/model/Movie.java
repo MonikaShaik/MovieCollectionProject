@@ -91,6 +91,17 @@ public class Movie
     return director;
   }
 
+
+  /**
+   * Sets the movie's director.
+   * @param director the movie's new director
+   */
+  public void setDirector(Director director)
+  {
+    this.director = director;
+  }
+
+
   /**
    * Gets the movie's watch status.
    * @return the movie's current Status object

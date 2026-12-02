@@ -49,6 +49,17 @@ public class GenreList
   }
 
   /**
+   * Gets a copy of the list of genres.
+   * A copy is returned so the list cannot be changed from outside the class.
+   * @return a new list containing the genres
+   */
+  public ArrayList<Genre> getGenres()
+  {
+    return new ArrayList<>(genres);
+  }
+
+
+  /**
    * Returns a string representation of the list of genres.
    * @return a string representation of the genres in the format: "Genres: genres"
    */
