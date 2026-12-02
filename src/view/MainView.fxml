@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="520.0" prefWidth="700.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="view.MainController">
+<children>
+    <MenuBar>
+        <menus>
+            <Menu text="File">
+                <items>
+                    <MenuItem fx:id="exitMenuItem" text="Exit" onAction="#handleAction"/>
+                </items>
+            </Menu>
+            <Menu text="About">
+                <items>
+                    <MenuItem fx:id="aboutMenuItem" text="About" onAction="#handleAction"/>
+                </items>
+            </Menu>
+        </menus>
+    </MenuBar>
+
+    <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <tabs>
+
+            <!-- ALL MOVIES + REMOVE -->
+            <Tab fx:id="allMoviesTab" text="All Movies">
+                <content>
+                    <VBox spacing="10.0">
+                        <padding><Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/></padding>
+                        <Label fx:id="countLabel" text="Collection"/>
+                        <TableView fx:id="movieTable" prefHeight="380.0">
+                            <columns>
+                                <TableColumn fx:id="titleColumn" text="Title" prefWidth="220.0"/>
+                                <TableColumn fx:id="yearColumn" text="Year" prefWidth="60.0"/>
+                                <TableColumn fx:id="genreColumn" text="Genres" prefWidth="150.0"/>
+                                <TableColumn fx:id="directorColumn" text="Director" prefWidth="140.0"/>
+                                <TableColumn fx:id="statusColumn" text="Status" prefWidth="100.0"/>
+                            </columns>
+                        </TableView>
+                        <HBox spacing="10.0">
+                            <Button fx:id="removeButton" text="Remove selected movie" onAction="#handleAction"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- ADD -->
+            <Tab fx:id="addTab" text="Add Movie">
+                <content>
+                    <VBox spacing="12.0">
+                        <padding><Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/></padding>
+                        <GridPane hgap="8.0" vgap="8.0">
+                            <Label text="Title *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="addTitleField" prefWidth="260.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <Label text="Release year *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="addYearField" prefWidth="260.0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            <Label text="Genres" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <HBox spacing="8.0" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                <ComboBox fx:id="addGenreBox" editable="true" prefWidth="180.0"/>
+                                <Button fx:id="addGenreButton" text="Add genre" onAction="#handleAction"/>
+                            </HBox>
+                            <Label fx:id="addGenreLabel" text="(none)" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            <Label text="Director" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="addDirectorField" prefWidth="260.0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                            <Label text="Status" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="addStatusBox" prefWidth="180.0" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                        </GridPane>
+                        <Button fx:id="addButton" text="Add movie" onAction="#handleAction"/>
+                        <Label fx:id="addMessageLabel"/>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- EDIT -->
+            <Tab fx:id="editTab" text="Edit Movie">
+                <content>
+                    <VBox spacing="12.0">
+                        <padding><Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/></padding>
+                        <HBox spacing="8.0">
+                            <Label text="Movie to edit:"/>
+                            <ComboBox fx:id="editMovieBox" prefWidth="450.0" onAction="#handleAction"/>
+                        </HBox>
+                        <GridPane hgap="8.0" vgap="8.0">
+                            <Label text="Title *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="editTitleField" prefWidth="260.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <Label text="Release year *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="editYearField" prefWidth="260.0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            <Label text="Genres" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <HBox spacing="8.0" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                                <ComboBox fx:id="editGenreBox" editable="true" prefWidth="180.0"/>
+                                <Button fx:id="editGenreButton" text="Add genre" onAction="#handleAction"/>
+                            </HBox>
+                            <Label fx:id="editGenreLabel" text="(none)" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            <Label text="Director" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="editDirectorField" prefWidth="260.0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                            <Label text="Status" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="editStatusBox" prefWidth="180.0" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                        </GridPane>
+                        <Button fx:id="editSaveButton" text="Save changes" onAction="#handleAction"/>
+                        <Label fx:id="editMessageLabel"/>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- SEARCH -->
+            <Tab fx:id="searchTab" text="Search">
+                <content>
+                    <VBox spacing="10.0">
+                        <padding><Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/></padding>
+                        <HBox spacing="8.0">
+                            <Label text="Title:"/>
+                            <TextField fx:id="searchField" promptText="At least 2 characters" prefWidth="260.0"/>
+                            <Button fx:id="searchButton" text="Search" onAction="#handleAction"/>
+                        </HBox>
+                        <Label fx:id="searchMessageLabel"/>
+                        <TextArea fx:id="searchArea" editable="false" prefHeight="340.0"/>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <!-- FILTER -->
+            <Tab fx:id="filterTab" text="Filter">
+                <content>
+                    <VBox spacing="10.0">
+                        <padding><Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/></padding>
+                        <HBox spacing="8.0">
+                            <Label text="Genre:"/>
+                            <ComboBox fx:id="genreFilterBox" prefWidth="150.0"/>
+                            <Label text="Year:"/>
+                            <TextField fx:id="yearFilterField" prefWidth="80.0"/>
+                            <Label text="Status:"/>
+                            <ComboBox fx:id="statusFilterBox" prefWidth="130.0"/>
+                        </HBox>
+                        <HBox spacing="8.0">
+                            <Button fx:id="filterButton" text="Filter" onAction="#handleAction"/>
+                            <Button fx:id="clearButton" text="Clear filters" onAction="#handleAction"/>
+                        </HBox>
+                        <Label fx:id="filterMessageLabel"/>
+                        <TextArea fx:id="filterArea" editable="false" prefHeight="320.0"/>
+                    </VBox>
+                </content>
+            </Tab>
+
+        </tabs>
+    </TabPane>
+</children>
+</VBox>
+
