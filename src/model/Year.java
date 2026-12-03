@@ -1,12 +1,13 @@
 package model;
 
+import java.io.Serializable;
 /**
  * A class representing a year when movie was released.
  * @author Anna Matviienko
  * @version 1.0
  */
 
-public class Year
+public class Year implements Serializable
 {
   private int year;
   /**

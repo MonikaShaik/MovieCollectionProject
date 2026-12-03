@@ -138,6 +138,27 @@ public class FilmboxModelManager
     }
 
     /**
+     * Finds all movies released in the given year.
+     * @param year the release year to filter by
+     * @return a new list of the movies with the given release year,
+     * or an empty list if there are none
+     */
+    public ArrayList<Movie> filterByYear(int year)
+    {
+        ArrayList<Movie> result = new ArrayList<Movie>();
+
+        for (int i = 0; i < movies.size(); i++)
+        {
+            if (movies.get(i).getReleaseYear() == year)
+            {
+                result.add(movies.get(i));
+            }
+        }
+
+        return result;
+    }
+
+    /**
      * Searches the collection for movies whose title contains the given text.
      * The search is not case-sensitive and also matches parts of a title with
      * minimum 2 chars.
@@ -146,7 +167,7 @@ public class FilmboxModelManager
      */
     public ArrayList<Movie> searchByTitle(String title) {
         ArrayList<Movie> result = new ArrayList<>();
-        if (title.length() > 2)
+        if (title.length() >= 2)
         {
             for (Movie movie : movies)
             {
@@ -169,7 +190,7 @@ public class FilmboxModelManager
      */
     public ArrayList<Movie> searchByDirector(String director) {
         ArrayList<Movie> result = new ArrayList<>();
-        if (director.length() > 2)
+        if (director.length() >= 2)
         {
             for (Movie movie : movies)
             {
@@ -199,6 +220,34 @@ public class FilmboxModelManager
     public ArrayList<Genre> getAllGenres() {
         return new ArrayList<>(genres);
     }
+
+    /**
+     * Loads the movies from file using the file handler and rebuilds the list
+     * of available genres from them. The current collection is replaced by the
+     * loaded movies. If the file does not exist or cannot be read, the
+     * collection is empty.
+     */
+    public void load()
+    {
+        ArrayList<Movie> loaded = fileHandler.loadMovies();
+
+        if (loaded != null)
+        {
+            movies = loaded;
+            genres.clear();
+
+            for (int i = 0; i < movies.size(); i++)
+            {
+                ArrayList<Genre> movieGenres = movies.get(i).getGenres().getGenres();
+
+                for (int j = 0; j < movieGenres.size(); j++)
+                {
+                    addGenre(movieGenres.get(j).getGenreName());
+                }
+            }
+        }
+    }
+
 
     /**
      * Saves all movies in the collection to file using the file handler.

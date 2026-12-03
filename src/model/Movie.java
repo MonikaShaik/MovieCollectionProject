@@ -1,12 +1,13 @@
 package model;
 
+import java.io.Serializable;
 /**
  * A class representing a movie with a title, release year, genres,
  * director, and watch status.
  * @author Diya Gnanasambandam
  * @version 1.0
  */
-public class Movie
+public class Movie implements Serializable
 {
   private String title;
   private Year releaseYear;
@@ -90,6 +91,17 @@ public class Movie
   {
     return director;
   }
+
+
+  /**
+   * Sets the movie's director.
+   * @param director the movie's new director
+   */
+  public void setDirector(Director director)
+  {
+    this.director = director;
+  }
+
 
   /**
    * Gets the movie's watch status.
