@@ -1,3 +1,4 @@
+ package model;
 /**
  * A class representing a collector in the movie collection.
  * It stores the collector's name and provides access to it.
@@ -23,6 +24,7 @@ public class Collector {
   public String getName() {
     return name;
   }
+
 
   /**
    * Returns the collector's name as a string.
