@@ -1,13 +1,14 @@
 package model;
 
 import java.util.ArrayList;
+import java.io.Serializable;
 
 /**
  * A class representing a list of genres.
  * @author Anna Matviienko
  * @version 1.0
  */
-public class GenreList
+public class GenreList implements Serializable
 {
   private ArrayList<Genre> genres;
 

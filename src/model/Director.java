@@ -1,11 +1,12 @@
 package model;
 
+import java.io.Serializable;
 /**
  * A class representing a movie director by name.
  * @author Diya Gnanasambandam
  * @version 1.0
  */
-public class Director
+public class Director implements Serializable
 {
   private String director;
 

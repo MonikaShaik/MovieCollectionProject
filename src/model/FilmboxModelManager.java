@@ -167,7 +167,7 @@ public class FilmboxModelManager
      */
     public ArrayList<Movie> searchByTitle(String title) {
         ArrayList<Movie> result = new ArrayList<>();
-        if (title.length() > 2)
+        if (title.length() >= 2)
         {
             for (Movie movie : movies)
             {
@@ -190,7 +190,7 @@ public class FilmboxModelManager
      */
     public ArrayList<Movie> searchByDirector(String director) {
         ArrayList<Movie> result = new ArrayList<>();
-        if (director.length() > 2)
+        if (director.length() >= 2)
         {
             for (Movie movie : movies)
             {
@@ -220,6 +220,34 @@ public class FilmboxModelManager
     public ArrayList<Genre> getAllGenres() {
         return new ArrayList<>(genres);
     }
+
+    /**
+     * Loads the movies from file using the file handler and rebuilds the list
+     * of available genres from them. The current collection is replaced by the
+     * loaded movies. If the file does not exist or cannot be read, the
+     * collection is empty.
+     */
+    public void load()
+    {
+        ArrayList<Movie> loaded = fileHandler.loadMovies();
+
+        if (loaded != null)
+        {
+            movies = loaded;
+            genres.clear();
+
+            for (int i = 0; i < movies.size(); i++)
+            {
+                ArrayList<Genre> movieGenres = movies.get(i).getGenres().getGenres();
+
+                for (int j = 0; j < movieGenres.size(); j++)
+                {
+                    addGenre(movieGenres.get(j).getGenreName());
+                }
+            }
+        }
+    }
+
 
     /**
      * Saves all movies in the collection to file using the file handler.

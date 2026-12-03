@@ -1,11 +1,12 @@
 package model;
 
+import java.io.Serializable;
 /**
  * A class representing a status of movie with three possible options: Watched, NotWatched, WantToWatch.
  * @author Anna Matviienko
  * @version 1.0
  */
-public class Status
+public class Status implements Serializable
 {
   private String status;
 

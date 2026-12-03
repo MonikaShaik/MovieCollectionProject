@@ -1,12 +1,13 @@
 package model;
 
+import java.io.Serializable;
 /**
  * A class representing a movie with a title, release year, genres,
  * director, and watch status.
  * @author Diya Gnanasambandam
  * @version 1.0
  */
-public class Movie
+public class Movie implements Serializable
 {
   private String title;
   private Year releaseYear;

@@ -25,8 +25,10 @@ public class FilmboxGUI extends Application
     FXMLLoader loader = new FXMLLoader();
     loader.setLocation(getClass().getResource("MainView.fxml"));
     Scene scene = new Scene(loader.load());
+    scene.getStylesheets().add(getClass().getResource("FilmboxGUI.css").toExternalForm());
 
     MainController controller = loader.getController();
+    modelManager.load();
     controller.setModel(modelManager);
 
     window.setScene(scene);
