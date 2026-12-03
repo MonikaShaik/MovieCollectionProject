@@ -25,12 +25,6 @@ public class Collector {
     return name;
   }
 
-
-  /**
-   * Returns the collector's name as a string.
-   * @return the collector's name
-   */
-  @Override
   public String toString() {
     return name;
   }
