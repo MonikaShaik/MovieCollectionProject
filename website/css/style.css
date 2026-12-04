@@ -5,14 +5,16 @@ h1,h2,h3,.logo,.btn{font-family:"DM Sans",Inter,sans-serif;line-height:1.15}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--wine);outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
-.skip{position:absolute;left:-999px;background:#fff;padding:8px}.skip:focus{left:8px;top:8px;z-index:9}
+.skip{position:absolute;left:-999px;background:#fff;padding:8px}
+.skip:focus{left:8px;top:8px;z-index:9}
 header.site{background:var(--sand);border-bottom:1px solid #e3d2bd;position:sticky;top:0;z-index:5}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-weight:700;font-size:1.35rem;text-decoration:none}
 nav ul{display:flex;gap:6px;list-style:none;padding:0}
 nav a{display:block;padding:10px 18px;border-radius:10px;text-decoration:none}
 nav a[aria-current=page]{background:var(--rose)}
-nav a:hover{background:#ead3bf}nav a[aria-current=page]:hover{background:var(--rose)}
+nav a:hover{background:#ead3bf}
+nav a[aria-current=page]:hover{background:var(--rose)}
 .menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;padding:8px;color:var(--ink)}
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--wine);margin-bottom:16px}
 h1{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:700;letter-spacing:-.02em}
