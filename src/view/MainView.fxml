@@ -59,16 +59,20 @@
                         <GridPane hgap="8.0" vgap="8.0">
                             <Label text="Title *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                             <TextField fx:id="addTitleField" prefWidth="260.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
                             <Label text="Release year *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                             <TextField fx:id="addYearField" prefWidth="260.0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
                             <Label text="Genres" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                             <HBox spacing="8.0" GridPane.rowIndex="2" GridPane.columnIndex="1">
                                 <ComboBox fx:id="addGenreBox" editable="true" prefWidth="180.0"/>
                                 <Button fx:id="addGenreButton" text="Add genre" onAction="#handleAction"/>
                             </HBox>
                             <Label fx:id="addGenreLabel" text="(none)" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
                             <Label text="Director" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                             <TextField fx:id="addDirectorField" prefWidth="260.0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
                             <Label text="Status" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
                             <ComboBox fx:id="addStatusBox" prefWidth="180.0" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
                         </GridPane>
@@ -87,22 +91,28 @@
                             <Label text="Movie to edit:"/>
                             <ComboBox fx:id="editMovieBox" prefWidth="450.0" onAction="#handleAction"/>
                         </HBox>
+
                         <GridPane hgap="8.0" vgap="8.0">
                             <Label text="Title *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                             <TextField fx:id="editTitleField" prefWidth="260.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
                             <Label text="Release year *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                             <TextField fx:id="editYearField" prefWidth="260.0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
                             <Label text="Genres" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                             <HBox spacing="8.0" GridPane.rowIndex="2" GridPane.columnIndex="1">
                                 <ComboBox fx:id="editGenreBox" editable="true" prefWidth="180.0"/>
                                 <Button fx:id="editGenreButton" text="Add genre" onAction="#handleAction"/>
                             </HBox>
                             <Label fx:id="editGenreLabel" text="(none)" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
                             <Label text="Director" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                             <TextField fx:id="editDirectorField" prefWidth="260.0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
                             <Label text="Status" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
                             <ComboBox fx:id="editStatusBox" prefWidth="180.0" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
                         </GridPane>
+
                         <Button fx:id="editSaveButton" text="Save changes" onAction="#handleAction"/>
                         <Label fx:id="editMessageLabel"/>
                     </VBox>
@@ -133,8 +143,10 @@
                         <HBox spacing="8.0">
                             <Label text="Genre:"/>
                             <ComboBox fx:id="genreFilterBox" prefWidth="150.0"/>
+
                             <Label text="Year:"/>
                             <TextField fx:id="yearFilterField" prefWidth="80.0"/>
+
                             <Label text="Status:"/>
                             <ComboBox fx:id="statusFilterBox" prefWidth="130.0"/>
                         </HBox>

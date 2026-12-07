@@ -4,7 +4,6 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import model.Collector;
 import model.FilmboxModelManager;
 
 import java.io.IOException;
@@ -19,8 +18,7 @@ public class FilmboxGUI extends Application
   {
     window.setTitle("FILMBOX - Movie Collection");
 
-    FilmboxModelManager modelManager = new FilmboxModelManager(new Collector("Collector"));
-    // TODO: load the saved collection here (the manager has save() but no load() yet).
+    FilmboxModelManager modelManager = new FilmboxModelManager();
 
     FXMLLoader loader = new FXMLLoader();
     loader.setLocation(getClass().getResource("MainView.fxml"));
