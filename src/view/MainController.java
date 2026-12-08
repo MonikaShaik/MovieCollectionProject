@@ -12,6 +12,7 @@ import javafx.util.StringConverter;
 import model.Director;
 import model.FilmboxModelManager;
 import model.Genre;
+import model.GenreList;
 import model.Movie;
 import model.Status;
 import model.Year;
@@ -26,7 +27,7 @@ import java.util.ArrayList;
  */
 public class MainController
 {
-  private static final String[] STATUS_VALUES = {"NotWatched", "WantToWatch", "Watched"};
+  private static final String[] STATUS_VALUES = {"Not Watched", "Want To Watch", "Watched"};
   private static final String ALL = "All";
 
   private FilmboxModelManager model;
@@ -35,7 +36,7 @@ public class MainController
   private ArrayList<String> editGenres = new ArrayList<String>();
 
   // Menu
-  private MenuItem exitMenuItem;
+  @FXML private MenuItem exitMenuItem;
   @FXML private MenuItem aboutMenuItem;
 
   // Tabs
@@ -97,7 +98,6 @@ public class MainController
   /**
    * Called by FXMLLoader after the @FXML fields have been filled in.
    */
-  @FXML
   public void initialize()
   {
     titleColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTitle()));
@@ -136,7 +136,6 @@ public class MainController
    * Handles all button and menu item events.
    * @param e the event
    */
-  @FXML
   public void handleAction(ActionEvent e)
   {
     Object source = e.getSource();
@@ -290,7 +289,7 @@ public class MainController
     alert.setHeaderText(null);
     alert.showAndWait();
 
-    if (alert.getResult() == ButtonType.YES)                    // ALT1: NO does nothing
+    if (alert.getResult() == ButtonType.YES)
     {
       model.removeMovie(selected);
       model.save();
@@ -401,8 +400,9 @@ public class MainController
   private void updateGenreBoxes()
   {
     ArrayList<String> names = new ArrayList<String>();
-    for (Genre g : model.getAllGenres())
+    for (int i = 0; i < model.getAllGenres().size(); i++)
     {
+      Genre g = model.getAllGenres().get(i);
       names.add(g.getGenreName());
     }
 
@@ -430,9 +430,10 @@ public class MainController
     editDirectorField.setText(movie.getDirector().getDirector());
     editStatusBox.setValue(movie.getStatus().getStatus());
 
-    for (Genre g : movie.getGenres().getGenres())
+    ArrayList<Genre> list = movie.getGenres().getGenres();
+    for (int i = 0; i < list.size(); i++)
     {
-      editGenres.add(g.getGenreName());
+      editGenres.add(list.get(i).getGenreName());
     }
     editGenreLabel.setText(editGenres.isEmpty() ? "(none)" : String.join(", ", editGenres));
   }
@@ -453,8 +454,9 @@ public class MainController
   private Movie buildMovie(String title, int year, ArrayList<String> genres, String director, String status)
   {
     Movie movie = new Movie(new Year(year), title);
-    for (String name : genres)
+    for (int i = 0; i < genres.size(); i++)
     {
+      String name = genres.get(i);
       movie.addGenre(new Genre(name));
     }
     if (!director.trim().isEmpty())
@@ -478,7 +480,7 @@ public class MainController
     }
     catch (NumberFormatException ex)
     {
-      // fall through
+      return -1;
     }
     return -1;
   }
@@ -486,8 +488,12 @@ public class MainController
   /** Same title (ignoring case) and year as another movie, ignoring the one being edited. */
   private boolean isDuplicate(Movie candidate, Movie ignore)
   {
-    for (Movie m : model.getAllMovies())
+    ArrayList<Movie> movies = model.getAllMovies();
+
+    for (int i = 0; i < movies.size(); i++)
     {
+      Movie m = movies.get(i);
+
       if (m != ignore
           && m.getTitle().equalsIgnoreCase(candidate.getTitle())
           && m.getReleaseYear() == candidate.getReleaseYear())
@@ -500,8 +506,11 @@ public class MainController
 
   private void registerGenres(Movie movie)
   {
-    for (Genre g : movie.getGenres().getGenres())
+    ArrayList<Genre> genres = movie.getGenres().getGenres();
+
+    for (int i = 0; i < genres.size(); i++)
     {
+      Genre g = genres.get(i);
       model.addGenre(g.getGenreName());
     }
   }
@@ -516,8 +525,9 @@ public class MainController
     }
 
     String text = "";
-    for (Movie m : movies)
+    for (int i = 0; i < movies.size(); i++)
     {
+      Movie m = movies.get(i);
       text += formatMovie(m) + "\n";
     }
     area.setText(text);
@@ -534,8 +544,11 @@ public class MainController
   private String genreNames(Movie movie)
   {
     String result = "";
-    for (Genre g : movie.getGenres().getGenres())
+    ArrayList<Genre> genres = movie.getGenres().getGenres();
+
+    for (int i = 0; i < genres.size(); i++)
     {
+      Genre g = genres.get(i);
       result += (result.isEmpty() ? "" : ", ") + g.getGenreName();
     }
     return result;

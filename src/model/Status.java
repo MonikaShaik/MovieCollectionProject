@@ -15,7 +15,7 @@ public class Status implements Serializable
    */
   public Status()
   {
-    status = "NotWatched";
+    status = "Not Watched";
   }
 
   /**

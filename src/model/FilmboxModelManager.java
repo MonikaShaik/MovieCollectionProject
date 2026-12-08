@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 /**
  * Model manager providing a single access point to the model of the Filmbox
- * application. The class keeps the collector's movies and the available genres,
+ * application. The class keeps the movies and the available genres,
  * and offers methods for adding, removing, editing, filtering and searching
  * movies, as well as for saving the movies to file.
  * @author Anna Matviienko
@@ -16,17 +16,14 @@ public class FilmboxModelManager
 {
     private ArrayList<Movie> movies;
     private ArrayList<Genre> genres;
-    private model.Collector collector;
     private MyFileHandler fileHandler;
 
     /**
-     * 1-argument constructor initializing the model manager with the collector.
+     * No-argument constructor initializing the model manager.
      * Creates empty lists of movies and genres
      * and a file handler used for saving.
-     * @param collector the collector who owns the movie collection
      */
-    public FilmboxModelManager(model.Collector collector) {
-        this.collector = collector;
+    public FilmboxModelManager(){
         movies = new ArrayList<Movie>();
         genres = new ArrayList<Genre>();
         fileHandler = new MyFileHandler();
@@ -202,14 +199,6 @@ public class FilmboxModelManager
             }
         }
         return result;
-    }
-
-    /**
-     * Gets the collector who owns the movie collection.
-     * @return the collector
-     */
-    public model.Collector getCollector() {
-        return collector;
     }
 
     /**
