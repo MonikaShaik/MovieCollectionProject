@@ -1,11 +1,12 @@
 package model;
 
+import java.io.Serializable;
 /**
  * A class representing a genre of the movie.
  * @author Anna Matviienko
  * @version 1.0
  */
-public class Genre
+public class Genre implements Serializable
 {
   private String genreName;
 
