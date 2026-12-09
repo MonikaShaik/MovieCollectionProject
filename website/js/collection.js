@@ -1,23 +1,22 @@
-const q=document.getElementById("q"),g=document.getElementById("genre"),s=document.getElementById("status"),out=document.getElementById("grid"),cnt=document.getElementById("count");
-let MOVIES=[];
-function render(){
-  const t=q.value.trim().toLowerCase();
-  const searching=t.length>=2;
-  const r=MOVIES.filter(m=>(!searching||[m.title,m.director,...m.genres].some(v=>v.toLowerCase().includes(t)))&&(!g.value||m.genres.includes(g.value))&&(!s.value||m.status===s.value));
-  cnt.textContent=r.length===MOVIES.length?`Showing all ${r.length} movies`:`Showing ${r.length} of ${MOVIES.length} movies`;
-  out.innerHTML=r.length?r.map(m=>`<li class="movie"><h3>${m.title}</h3><span>${m.year}</span><small>Director</small><b>${m.director}</b><span class="tag ${tagClass(m.status)}">${m.status}</span><a class="link" href="movie.html?id=${m.id}">View details <span aria-hidden="true">&rarr;</span></a></li>`).join(""):'<li class="empty" style="grid-column:1/-1">No movies match your search.</li>';
+const PAGE_SIZE=8;
+const grid=document.getElementById("grid"),count=document.getElementById("count"),more=document.getElementById("more");
+let movies=[],shown=0;
+
+const card=m=>`
+  <li class="movie">
+    <h3>${m.title}</h3>
+    <span>${m.year}</span>
+    <small>Director</small><b>${m.director}</b>
+    <span class="tag ${tagClass(m.status)}">${m.status}</span>
+    <a class="link" href="movie.html?id=${m.id}">View details <span aria-hidden="true">&rarr;</span></a>
+  </li>`;
+
+function showMore(){
+  grid.insertAdjacentHTML("beforeend",movies.slice(shown,shown+PAGE_SIZE).map(card).join(""));
+  shown=Math.min(shown+PAGE_SIZE,movies.length);
+  count.textContent=`Showing ${shown} of ${movies.length} movies`;
+  more.hidden=shown>=movies.length;
 }
-async function init(){
-  try{
-    const [movies,genres]=await Promise.all([loadMovies(),loadGenres()]);
-    MOVIES=movies;
-    genres.forEach(x=>g.add(new Option(x,x)));
-    [q,g,s].forEach(e=>e.addEventListener("input",render));
-    render();
-  }catch(err){
-    console.error(err);
-    cnt.textContent="";
-    out.innerHTML='<li class="empty" style="grid-column:1/-1">The collection could not be loaded. Run the site from a web server (not by opening the file directly).</li>';
-  }
-}
-init();
+
+more.onclick=showMore;
+loadMovies().then(data=>{movies=data;showMore()});
