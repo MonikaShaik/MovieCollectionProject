@@ -23,7 +23,7 @@
             <div class="shelf">
                 <div class="shelf-top">
                     <h2>On your shelf</h2>
-                    <span id="total">8 films</span>
+                    <span id="total">Loading films...</span>
                 </div>
                 <div class="shelf-grid">
                     <div class="mini">
@@ -38,8 +38,8 @@
                     </div>
                 </div>
                 <div class="shelf-stats">
-                    <span id="watched">4 watched</span>
-                    <span id="discover">4 still to discover</span>
+                    <span id="watched">Loading watched films...</span>
+                    <span id="discover">Loading remaining films...</span>
                 </div>
             </div>
         </div>
@@ -82,5 +82,14 @@
 <script src="js/site.js"></script>
 <script src="js/data.js"></script>
 <script src="js/home.js"></script>
+<script src="js/data.js"></script>
+<script>
+loadMovies().then(movies=>{
+  const watched=movies.filter(movie=>movie.status==="Watched").length;
+  document.getElementById("total").textContent=`${movies.length} films`;
+  document.getElementById("watched").textContent=`${watched} watched`;
+  document.getElementById("discover").textContent=`${movies.length-watched} still to discover`;
+});
+</script>
 </body>
 </html>
