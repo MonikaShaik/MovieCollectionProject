@@ -21,8 +21,11 @@ import java.util.ArrayList;
 
 /**
  * Controller for the FILMBOX window (MainView.fxml).
- * One tab per use case: All Movies (view and remove), Add, Edit, Search and Filter.
- * All buttons and menu items share one handler, handleAction.
+ * The window has one tab per use case: All Movies (view and remove), Add,
+ * Edit, Search and Filter. All buttons and menu items share one handler,
+ * handleAction, and a tab listener refreshes a tab when it is selected.
+ * The controller does not store any movies itself, it uses the
+ * FilmboxModelManager for all changes to the collection.
  * @version 1.0
  */
 public class MainController
@@ -97,6 +100,8 @@ public class MainController
 
   /**
    * Called by FXMLLoader after the @FXML fields have been filled in.
+   * Sets up the table columns, fills the status boxes and adds the tab
+   * listener. The model is not available yet, it is given later in setModel.
    */
   public void initialize()
   {
@@ -122,7 +127,7 @@ public class MainController
 
   /**
    * Gives the controller the model and fills the selected tab.
-   * @param model the model manager
+   * @param model the model manager used for all changes to the collection
    */
   public void setModel(FilmboxModelManager model)
   {
@@ -133,7 +138,9 @@ public class MainController
   // ---------- One handler for everything ----------
 
   /**
-   * Handles all button and menu item events.
+   * Handles all button and menu item events. The source of the event
+   * decides which use case or action is carried out. Nothing except
+   * the Exit and About menu items is handled before the model is set.
    * @param e the event
    */
   public void handleAction(ActionEvent e)
@@ -204,6 +211,12 @@ public class MainController
 
   // ---------- Use cases ----------
 
+  /**
+   * Use case Add a movie. Checks the title and release year, checks that
+   * the movie is not already in the collection, then adds the movie, saves
+   * the collection and clears the form. An error or duplicate message is
+   * shown in the Add tab instead if the movie cannot be added.
+   */
   private void addMovie()
   {
     String title = addTitleField.getText().trim();
@@ -238,6 +251,12 @@ public class MainController
     updateGenreBoxes();
   }
 
+  /**
+   * Use case Edit movie data. Builds a new movie from the fields in the Edit
+   * tab and replaces the selected movie with it. The title and release year
+   * are checked, and the edited movie must not duplicate another movie.
+   * The collection is saved after the change.
+   */
   private void saveEditedMovie()
   {
     Movie selected = editMovieBox.getSelectionModel().getSelectedItem();
@@ -273,6 +292,11 @@ public class MainController
     updateGenreBoxes();
   }
 
+  /**
+   * Use case Remove a movie. Removes the movie selected in the table after
+   * the collector has confirmed with Yes. If the collector answers No,
+   * nothing is changed. The collection is saved after the removal.
+   */
   private void removeSelectedMovie()
   {
     Movie selected = movieTable.getSelectionModel().getSelectedItem();
@@ -297,6 +321,11 @@ public class MainController
     }
   }
 
+  /**
+   * Use case Search movies. Searches the titles in the collection for the
+   * text in the search field. At least 2 characters are required.
+   * The result is shown in the search area.
+   */
   private void searchMovies()
   {
     String text = searchField.getText().trim();
@@ -312,6 +341,11 @@ public class MainController
     showResult(model.searchByTitle(text), searchArea, searchMessageLabel);
   }
 
+  /**
+   * Use case Filter movies. Shows the movies that match all the chosen
+   * filters (genre, status and release year). A filter that is left empty
+   * is not used. The result is shown in the filter area.
+   */
   private void filterMovies()
   {
     ArrayList<Movie> result = model.getAllMovies();
@@ -347,6 +381,11 @@ public class MainController
 
   // ---------- Updating the tabs ----------
 
+  /**
+   * Updates the content of a tab so it shows the current collection.
+   * Nothing happens if the model has not been set or no tab is given.
+   * @param tab the tab to update
+   */
   private void refreshTab(Tab tab)
   {
     if (model == null || tab == null)
@@ -368,6 +407,10 @@ public class MainController
     }
   }
 
+  /**
+   * Fills the table in the All Movies tab with all movies in the collection
+   * and updates the movie count.
+   */
   private void updateMovieTable()
   {
     ArrayList<Movie> movies = model.getAllMovies();
@@ -375,6 +418,11 @@ public class MainController
     countLabel.setText(movies.size() + " movies in the collection");
   }
 
+  /**
+   * Fills the movie box in the Edit tab with all movies in the collection.
+   * The movie that was selected before is selected again if it still exists,
+   * otherwise the first movie is selected.
+   */
   private void updateEditBox()
   {
     int currentIndex = editMovieBox.getSelectionModel().getSelectedIndex();
@@ -397,6 +445,11 @@ public class MainController
     }
   }
 
+  /**
+   * Fills the genre boxes in the Add, Edit and Filter tabs with the genres
+   * known to the model. The genre chosen in the filter box is kept if it
+   * still exists, otherwise All is selected.
+   */
   private void updateGenreBoxes()
   {
     ArrayList<String> names = new ArrayList<String>();
@@ -416,6 +469,11 @@ public class MainController
     genreFilterBox.setValue(current != null && genreFilterBox.getItems().contains(current) ? current : ALL);
   }
 
+  /**
+   * Fills the fields in the Edit tab with the information of a movie.
+   * The fields are left unchanged if no movie is given.
+   * @param movie the movie selected for editing
+   */
   private void fillEditFields(Movie movie)
   {
     editGenres.clear();
@@ -440,6 +498,14 @@ public class MainController
 
   // ---------- Helpers ----------
 
+  /**
+   * Adds the genre typed in a genre box to a list of chosen genres and shows
+   * the list in a label. Empty text and genres already in the list are ignored.
+   * The text in the box is cleared afterwards.
+   * @param list the list of chosen genre names to add to
+   * @param box the genre box the genre is typed or chosen in
+   * @param label the label showing the chosen genres
+   */
   private void addGenreTo(ArrayList<String> list, ComboBox<String> box, Label label)
   {
     String name = box.getEditor().getText().trim();
@@ -451,6 +517,16 @@ public class MainController
     box.getEditor().clear();
   }
 
+  /**
+   * Creates a movie from the information entered in the window.
+   * The director is only set if one was entered.
+   * @param title the title of the movie
+   * @param year the release year of the movie
+   * @param genres the names of the movie's genres
+   * @param director the name of the director, may be empty
+   * @param status the watch status of the movie
+   * @return the new movie
+   */
   private Movie buildMovie(String title, int year, ArrayList<String> genres, String director, String status)
   {
     Movie movie = new Movie(new Year(year), title);
@@ -467,7 +543,11 @@ public class MainController
     return movie;
   }
 
-  /** Returns the year, or -1 if the text is not a valid year. */
+  /**
+   * Converts text to a release year.
+   * @param text the text to convert
+   * @return the year if the text is a whole number from 1888 to 2100, otherwise -1
+   */
   private int parseYear(String text)
   {
     try
@@ -485,7 +565,14 @@ public class MainController
     return -1;
   }
 
-  /** Same title (ignoring case) and year as another movie, ignoring the one being edited. */
+  /**
+   * Checks whether another movie in the collection has the same title
+   * (ignoring upper and lower case) and the same release year.
+   * @param candidate the movie to check
+   * @param ignore a movie in the collection that is not compared, for example
+   * the movie being edited, or null to compare with all movies
+   * @return true if a duplicate exists, otherwise false
+   */
   private boolean isDuplicate(Movie candidate, Movie ignore)
   {
     ArrayList<Movie> movies = model.getAllMovies();
@@ -504,6 +591,10 @@ public class MainController
     return false;
   }
 
+  /**
+   * Adds the genres of a movie to the model's list of available genres.
+   * @param movie the movie whose genres are added
+   */
   private void registerGenres(Movie movie)
   {
     ArrayList<Genre> genres = movie.getGenres().getGenres();
@@ -515,6 +606,14 @@ public class MainController
     }
   }
 
+  /**
+   * Shows a list of movies in a text area, one movie per line, and a message
+   * with the number of movies. If the list is empty, the area is cleared and
+   * a no-results message is shown.
+   * @param movies the movies to show
+   * @param area the text area to show the movies in
+   * @param message the label to show the message in
+   */
   private void showResult(ArrayList<Movie> movies, TextArea area, Label message)
   {
     if (movies.isEmpty())                                       // ALT2 / ALT5
@@ -534,6 +633,11 @@ public class MainController
     message.setText(movies.size() + " movies found.");
   }
 
+  /**
+   * Creates a one-line description of a movie.
+   * @param movie the movie to describe
+   * @return a string with the title, release year, genres, director and status
+   */
   private String formatMovie(Movie movie)
   {
     return movie.getTitle() + " (" + movie.getReleaseYear() + ") - "
@@ -541,6 +645,12 @@ public class MainController
         + " - " + movie.getStatus().getStatus();
   }
 
+  /**
+   * Creates a text with the names of a movie's genres.
+   * @param movie the movie whose genres are listed
+   * @return the genre names separated by commas, or an empty string if
+   * the movie has no genres
+   */
   private String genreNames(Movie movie)
   {
     String result = "";
@@ -554,6 +664,11 @@ public class MainController
     return result;
   }
 
+  /**
+   * Shows an information message in a dialog and waits until it is closed.
+   * @param title the title of the dialog
+   * @param text the message to show
+   */
   private void showInfo(String title, String text)
   {
     Alert alert = new Alert(AlertType.INFORMATION);
@@ -565,25 +680,47 @@ public class MainController
 
   // ---------- Inner classes (same idea as MyTabListener in the Student example) ----------
 
+  /**
+   * A listener that updates a tab when it is selected, so the tab always
+   * shows the current collection.
+   */
   private class MyTabListener implements ChangeListener<Tab>
   {
+    /**
+     * Called when another tab is selected.
+     * @param tab the observed value
+     * @param oldTab the tab that was selected before
+     * @param newTab the tab that is selected now
+     */
     public void changed(ObservableValue<? extends Tab> tab, Tab oldTab, Tab newTab)
     {
       refreshTab(newTab);
     }
   }
 
+  /**
+   * Converts a movie to the text shown in the movie box in the Edit tab.
+   */
   private class MovieConverter extends StringConverter<Movie>
   {
+    /**
+     * Gets the text shown for a movie.
+     * @param movie the movie to convert
+     * @return a one-line description of the movie, or an empty string if no movie is given
+     */
     public String toString(Movie movie)
     {
       return movie == null ? "" : formatMovie(movie);
     }
 
+    /**
+     * Not used, because the movie box cannot be edited by typing.
+     * @param text the text to convert
+     * @return always null
+     */
     public Movie fromString(String text)
     {
       return null;
     }
   }
 }
-
