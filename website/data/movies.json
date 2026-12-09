@@ -85,5 +85,13 @@
       "Drama"
     ],
     "status": "Watched"
+  },
+
+  {"id": 9,
+    "title": "The Odyssey",
+    "year": 2026,
+    "director": "unknown",
+    "genres": ["Space"],
+    "status": "Want To Watch"
   }
 ]
