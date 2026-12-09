@@ -15,6 +15,7 @@ function showMore(){
   grid.insertAdjacentHTML("beforeend",movies.slice(shown,shown+PAGE_SIZE).map(card).join(""));
   shown=Math.min(shown+PAGE_SIZE,movies.length);
   count.textContent=`Showing ${shown} of ${movies.length} movies`;
+  document.getElementById("collection-count").textContent=`The collection / ${movies.length} movies`;
   more.hidden=shown>=movies.length;
 }
 
