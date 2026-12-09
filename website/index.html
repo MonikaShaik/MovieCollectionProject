@@ -82,14 +82,5 @@
 <script src="js/site.js"></script>
 <script src="js/data.js"></script>
 <script src="js/home.js"></script>
-<script src="js/data.js"></script>
-<script>
-loadMovies().then(movies=>{
-  const watched=movies.filter(movie=>movie.status==="Watched").length;
-  document.getElementById("total").textContent=`${movies.length} films`;
-  document.getElementById("watched").textContent=`${watched} watched`;
-  document.getElementById("discover").textContent=`${movies.length-watched} still to discover`;
-});
-</script>
 </body>
 </html>
