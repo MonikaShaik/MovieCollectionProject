@@ -234,6 +234,8 @@ public class FilmboxModelManager
                     addGenre(movieGenres.get(j).getGenreName());
                 }
             }
+
+            fileHandler.exportJson(movies);
         }
     }
 
@@ -244,6 +246,7 @@ public class FilmboxModelManager
     public void save()
     {
         fileHandler.saveMovies(movies);
+        fileHandler.exportJson(movies);
     }
 
 }
