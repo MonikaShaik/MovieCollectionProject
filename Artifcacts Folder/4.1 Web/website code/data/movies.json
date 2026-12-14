@@ -1,0 +1,89 @@
+[
+  {
+    "id": 1,
+    "title": "Arrival",
+    "year": 2016,
+    "director": "Denis Villeneuve",
+    "genres": [
+      "Science fiction",
+      "Drama"
+    ],
+    "status": "Not Watched"
+  },
+  {
+    "id": 2,
+    "title": "Interstellar",
+    "year": 2014,
+    "director": "Christopher Nolan",
+    "genres": [
+      "Science fiction",
+      "Adventure"
+    ],
+    "status": "Want to watch"
+  },
+  {
+    "id": 3,
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "director": "Wes Anderson",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "status": "Watched"
+  },
+  {
+    "id": 4,
+    "title": "Little Women",
+    "year": 2019,
+    "director": "Greta Gerwig",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "status": "Not Watched"
+  },
+  {
+    "id": 5,
+    "title": "The Truman Show",
+    "year": 1998,
+    "director": "Peter Weir",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "status": "Watched"
+  },
+  {
+    "id": 6,
+    "title": "The Matrix",
+    "year": 1999,
+    "director": "Lana Wachowski & Lilly Wachowski",
+    "genres": [
+      "Science fiction",
+      "Action"
+    ],
+    "status": "Watched"
+  },
+  {
+    "id": 7,
+    "title": "Knives Out",
+    "year": 2019,
+    "director": "Rian Johnson",
+    "genres": [
+      "Mystery",
+      "Comedy"
+    ],
+    "status": "Want to watch"
+  },
+  {
+    "id": 8,
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "director": "Frank Darabont",
+    "genres": [
+      "Drama"
+    ],
+    "status": "Watched"
+  }
+]
