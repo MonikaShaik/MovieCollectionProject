@@ -86,10 +86,10 @@ footer.site ul a:hover{text-decoration:underline}
 @media(max-width:1000px){.grid,.team{grid-template-columns:repeat(2,1fr)}.hero .wrap,.band .wrap.two,.wine .wrap{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
 .menu-btn{display:block}
-nav{position:absolute;top:64px;left:0;right:0;background:var(--sand);border-bottom:1px solid #e3d2bd;display:none}
-nav.open{display:block}nav ul{flex-direction:column;padding:8px 20px 16px}
+header.site nav{position:absolute;top:64px;left:0;right:0;background:var(--sand);border-bottom:1px solid #e3d2bd;display:none}
+header.site nav.open{display:block}header.site nav ul{flex-direction:column;padding:8px 20px 16px}
 .grid,.team,.cards,.cards.two,.three,.filters,.details,.shelf-grid{grid-template-columns:1fr}
 .shelf-stats{flex-direction:column;gap:6px}
 footer.site .wrap,footer.site ul{flex-direction:column}
-.hero .btn{width:100%;text-align:center}.member .ph{height:150px}
+.hero .btn{width:100%;text-align:center}.member .ph{height:200px}
 }
