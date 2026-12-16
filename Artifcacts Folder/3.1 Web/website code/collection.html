@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Collection - FilmBox</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body data-page="collection">
+        <main id="main">
+            <div class="wrap page-head">
+                <p class="eyebrow">The collection / 08 example movies</p>
+                <h1>Good films.<br>All in one place.</h1>
+            </div>
+
+            <div class="wrap">
+                <p id="count" aria-live="polite"></p>
+
+                <ul class="grid" id="grid" style="list-style:none;padding:0"></ul>
+                <p style="text-align:center;margin-top:32px"><button class="btn btn-rose" id="more" type="button">Show more</button></p>
+
+                <div class="note">
+                    <h2>A small glance at your shelf.</h2>
+                    <p>Personal collection changes are managed in the FilmBox desktop application.</p>
+                </div>
+            </div>
+        </main>
+
+        <script src="js/site.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/collection.js"></script>
+    </body>
+</html>
